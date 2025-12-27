@@ -1,0 +1,98 @@
+from abc import ABC, abstractmethod
+
+class BankAccount(ABC):
+    @abstractmethod
+    def transaction(self):
+        pass
+
+
+class Account(BankAccount):
+    bank_name = "ABC BANK"
+
+    def __init__(self, name, acc_no, balance):
+        self.name = name
+        self._acc_no = acc_no
+        self.__balance = balance
+
+    def get_balance(self):
+        return self.__balance
+
+    def set_balance(self, amount):
+        self.__balance = amount
+
+    @classmethod
+    def display_bank_name(cls):
+        print("Welcome to", cls.bank_name)
+
+
+class ATM(Account):
+
+    def transaction(self):
+        print("ATM transaction started")
+
+    def check_balance(self):
+        print("Current Balance: ₹", self.get_balance())
+
+    def deposit(self, amount):
+        if amount > 0:
+            self.set_balance(self.get_balance() + amount)
+            print("Deposit successful")
+        else:
+            print("Invalid amount")
+
+    @staticmethod
+    def validate_amount(amount):
+        return amount > 0
+
+    def withdraw(self, amount):
+        if not ATM.validate_amount(amount):
+            print("Invalid amount")
+        elif amount > self.get_balance():
+            print("Insufficient balance")
+        else:
+            self.set_balance(self.get_balance() - amount)
+            print("Withdrawal successful")
+
+    def account_details(self):
+        print("Account Holder:", self.name)
+        print("Account Number:", self._acc_no)
+        print("Balance: ₹", self.get_balance())
+
+
+name = input("Enter account holder name: ")
+acc_no = input("Enter account number: ")
+balance = float(input("Enter initial balance: "))
+
+atm = ATM(name, acc_no, balance)
+
+print("--------------------------------")
+atm.display_bank_name()
+print("--------------------------------")
+
+while True:
+    print("\nATM MENU")
+    print("1. Check Balance")
+    print("2. Deposit Money")
+    print("3. Withdraw Money")
+    print("4. Account Details")
+    print("5. Exit")
+
+    choice = input("Enter your choice: ")
+
+    if choice == "1":
+        atm.check_balance()
+    elif choice == "2":
+        amt = float(input("Enter amount to deposit: "))
+        atm.deposit(amt)
+    elif choice == "3":
+        amt = float(input("Enter amount to withdraw: "))
+        atm.withdraw(amt)
+    elif choice == "4":
+        atm.account_details()
+    elif choice == "5":
+        print("Thank you for using ABC Bank ATM")
+        break
+    else:
+        print("Invalid choice")
+
+
